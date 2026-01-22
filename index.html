@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Sign In / Register</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #0d0d0d;
+            /* Dark background */
+            color: #fff;
+        }
+
+        /* Container */
+        .container {
+            position: relative;
+            width: 800px;
+            height: 500px;
+            background: #111;
+            /* Dark container */
+            border: 3px solid #ff00ff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 0 30px #00ffff, 0 0 60px #ff00ff;
+            /* Neon glow */
+        }
+
+        /* ===== Forms ===== */
+        .form-container {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            width: 50%;
+            padding: 50px;
+            transition: all 0.6s ease-in-out;
+        }
+
+        /* Sign In */
+        .sign-in {
+            left: 0;
+            z-index: 2;
+            opacity: 1;
+        }
+
+        /* Sign Up */
+        .sign-up {
+            left: 0;
+            opacity: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Active State */
+        .container.right-panel-active .sign-in {
+            transform: translateX(100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .container.right-panel-active .sign-up {
+            transform: translateX(100%);
+            opacity: 1;
+            z-index: 5;
+            pointer-events: auto;
+        }
+
+        /* Typography */
+        h1 {
+            margin-bottom: 20px;
+            color: #00ffff;
+            text-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff;
+        }
+
+        /* Inputs */
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: none;
+            background: #222;
+            color: #fff;
+            border-radius: 5px;
+            outline: none;
+            box-shadow: 0 0 5px #ff00ff inset;
+        }
+
+        input::placeholder {
+            color: #aaa;
+        }
+
+        /* Buttons */
+        button {
+            margin-top: 15px;
+            padding: 12px 40px;
+            border: none;
+            background: #00ffff;
+            color: #111;
+            font-size: 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 0 7px #00ffff, 0 0 15px #00ffff;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            box-shadow: 0 0 15px #ff00ff, 0 0 30px #ff00ff;
+            background: #ff00ff;
+        }
+
+        button.ghost {
+            background: transparent;
+            border: 2px solid #00ffff;
+            color: #00ffff;
+            box-shadow: 0 0 10px #00ffff;
+        }
+
+        button.ghost:hover {
+            color: #ff00ff;
+            border-color: #ff00ff;
+            box-shadow: 0 0 20px #ff00ff;
+        }
+
+        /* ===== Overlay ===== */
+        .overlay-container {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 50%;
+            height: 100%;
+            overflow: hidden;
+            transition: 0.6s ease-in-out;
+            z-index: 10;
+        }
+
+        .container.right-panel-active .overlay-container {
+            transform: translateX(-100%);
+        }
+
+        .overlay {
+            background: linear-gradient(120deg, #00ffff, #ff00ff);
+            color: #fff;
+            position: relative;
+            left: -100%;
+            height: 100%;
+            width: 200%;
+            transition: 0.6s ease-in-out;
+            box-shadow: 0 0 30px #00ffff, 0 0 60px #ff00ff;
+        }
+
+        .container.right-panel-active .overlay {
+            transform: translateX(50%);
+        }
+
+        .overlay-panel {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 0 40px;
+            width: 50%;
+            height: 100%;
+            text-align: center;
+            color: #fff;
+            text-shadow: 0 0 5px #00ffff, 0 0 10px #ff00ff;
+        }
+
+        .overlay-left {
+            transform: translateX(-20%);
+        }
+
+        .overlay-right {
+            right: 0;
+        }
+
+        .container.right-panel-active .overlay-left {
+            transform: translateX(0);
+        }
+
+        .container.right-panel-active .overlay-right {
+            transform: translateX(20%);
+        }
+
+
+        /* Extra small mobile: up to 360px */
+        @media (max-width: 360px) {
+            body {
+                align-items: flex-start;
+                padding: 15px 0;
+            }
+
+            .container {
+                width: 100%;
+                min-height: 520px;
+                border-radius: 12px;
+            }
+
+            .form-container {
+                position: relative;
+                width: 100%;
+                padding: 20px 15px;
+                transform: none !important;
+                opacity: 1 !important;
+                pointer-events: auto !important;
+            }
+
+            .overlay-container {
+                display: none;
+            }
+
+            .sign-up {
+                display: none;
+            }
+
+            .container.right-panel-active .sign-in {
+                display: none;
+            }
+
+            .container.right-panel-active .sign-up {
+                display: block;
+            }
+
+            h1 {
+                font-size: 20px;
+                margin-bottom: 15px;
+            }
+
+            input {
+                padding: 10px;
+                font-size: 13px;
+            }
+
+            button {
+                width: 100%;
+                padding: 11px;
+                font-size: 13px;
+            }
+        }
+
+        /* Small mobile: 361px – 575px */
+        @media (min-width: 361px) and (max-width: 575px) {
+            .container {
+                width: 95%;
+                min-height: 520px;
+            }
+
+            .form-container {
+                padding: 20px 20px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            input {
+                padding: 11px;
+                font-size: 14px;
+            }
+
+            button {
+                padding: 12px;
+                font-size: 14px;
+            }
+        }
+
+        /* Medium mobile / phablet: 576px – 767px */
+        @media (min-width: 576px) and (max-width: 767px) {
+            .container {
+                width: 90%;
+                min-height: 480px;
+            }
+
+            .form-container {
+                padding: 30px 25px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            input {
+                padding: 12px;
+                font-size: 15px;
+            }
+
+            button {
+                padding: 13px;
+                font-size: 15px;
+            }
+        }
+
+        /* Tablet: 768px – 991px */
+        @media (min-width: 768px) and (max-width: 991px) {
+            .container {
+                width: 85%;
+                min-height: 460px;
+            }
+
+            .form-container {
+                padding: 35px 30px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            input {
+                padding: 13px;
+                font-size: 16px;
+            }
+
+            button {
+                padding: 14px;
+                font-size: 16px;
+            }
+        }
+
+        /* Small laptop / Laptop: 992px – 1199px */
+        @media (min-width: 992px) and (max-width: 1199px) {
+            .container {
+                width: 750px;
+                height: 480px;
+            }
+
+            .form-container {
+                padding: 40px 35px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            input {
+                padding: 14px;
+                font-size: 16px;
+            }
+
+            button {
+                padding: 15px;
+                font-size: 16px;
+            }
+        }
+
+        /* Large laptop / Desktop: 1200px+ */
+        @media (min-width: 1200px) {
+            .container {
+                width: 850px;
+                height: 500px;
+            }
+
+            .form-container {
+                padding: 50px 40px;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+
+            input {
+                padding: 15px;
+                font-size: 17px;
+            }
+
+            button {
+                padding: 16px;
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container" id="container">
+
+        <!-- Sign Up -->
+        <div class="form-container sign-up">
+            <form>
+                <h1>Create Account</h1>
+                <input type="text" placeholder="Name" required>
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit">Register</button>
+            </form>
+        </div>
+
+        <!-- Sign In -->
+        <div class="form-container sign-in">
+            <form>
+                <h1>Sign In</h1>
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+
+        <!-- Overlay -->
+        <div class="overlay-container">
+            <div class="overlay">
+
+                <div class="overlay-panel overlay-left">
+                    <h1>Welcome Back!</h1>
+                    <p>Already have an account?</p>
+                    <button type="button" class="ghost" id="signIn">Sign In</button>
+                </div>
+
+                <div class="overlay-panel overlay-right">
+                    <h1>Hello, Friend!</h1>
+                    <p>Create account to start journey</p>
+                    <button type="button" class="ghost" id="signUp">Register</button>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const container = document.getElementById("container");
+
+        document.getElementById("signUp").onclick = () =>
+            container.classList.add("right-panel-active");
+
+        document.getElementById("signIn").onclick = () =>
+            container.classList.remove("right-panel-active");
+    </script>
+
+</body>
+
+</html>
